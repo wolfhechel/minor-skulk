@@ -1,0 +1,7 @@
+/target
+**/.*.~undo-tree~
+**/.#*
+.env
+**/__pycache__
+/test.log
+/result

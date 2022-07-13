@@ -559,11 +559,10 @@ impl DbConn {
         Ok(())
     }
 
-    pub(crate) async fn delete_oauth_token(&self, id: &OauthTokenID) -> sqlx::Result<()> {
-        query!(r#"delete from oauth_token where id = $1"#, id as _)
+    pub(crate) async fn delete_oauth_token(&self, id: &OauthTokenID) -> sqlx::Result<bool> {
+        Ok(query!(r#"delete from oauth_token where id = $1"#, id as _)
             .execute(&mut self.get().await?.tx)
-            .await?;
-        Ok(())
+            .await?.rows_affected() > 0)
     }
 
     pub(crate) async fn delete_refresh_token(&self, id: &OauthTokenID) -> sqlx::Result<()> {

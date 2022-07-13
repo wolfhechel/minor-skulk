@@ -158,6 +158,7 @@ function showMessage(message, className) {
 	m.className = className || "";
 	$("message").innerText = message;
 	$("message-modal-close").hidden = true;
+	m.close();
 	m.showModal();
 }
 

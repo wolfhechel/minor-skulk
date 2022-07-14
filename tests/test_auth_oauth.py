@@ -109,6 +109,7 @@ def test_oauth_destroy_notoken(account):
         'message': 'invalid parameter in request body'
     }
 
+@pytest.mark.xfail
 def test_oauth_destroy_badclient(account, refresh_token):
     args = { "client_id": "other", "token": refresh_token.bearer }
     with pytest.raises(ClientError) as e:

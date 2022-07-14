@@ -4,6 +4,6 @@ use minor_skulk::build;
 async fn main() -> anyhow::Result<()> {
     dotenv::dotenv().ok();
 
-    let _ = build().await?.launch().await?;
+    let _ = build(rocket::build()).await?.launch().await?;
     Ok(())
 }

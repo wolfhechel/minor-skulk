@@ -54,7 +54,7 @@ fn default_task_interval() -> std::time::Duration {
     std::time::Duration::from_secs(5 * 60)
 }
 
-#[derive(serde::Deserialize)]
+#[derive(Debug, serde::Deserialize)]
 struct Config {
     database_url: String,
     location: Absolute<'static>,
@@ -203,9 +203,8 @@ async fn ensure_invite_admin(db: &Db, cfg: &Config) -> anyhow::Result<()> {
     }
 }
 
-pub async fn build() -> anyhow::Result<rocket::Rocket<rocket::Build>> {
-    let rocket = rocket::build();
-    let config = rocket.figment().extract::<Config>().context("reading config")?;
+pub async fn build(base: rocket::Rocket<rocket::Build>) -> anyhow::Result<rocket::Rocket<rocket::Build>> {
+    let config = base.figment().extract::<Config>().context("reading config")?;
     let db = Arc::new(Db::connect(&config.database_url).await.unwrap());
 
     db.migrate().await.context("running db migrations")?;
@@ -245,7 +244,7 @@ pub async fn build() -> anyhow::Result<rocket::Rocket<rocket::Build>> {
             Ok(())
         }
     });
-    let rocket = rocket
+    let rocket = base
         .manage(config)
         .manage(push)
         .manage(mailer)

@@ -203,7 +203,9 @@ async fn ensure_invite_admin(db: &Db, cfg: &Config) -> anyhow::Result<()> {
     }
 }
 
-pub async fn build(base: rocket::Rocket<rocket::Build>) -> anyhow::Result<rocket::Rocket<rocket::Build>> {
+pub async fn build(
+    base: rocket::Rocket<rocket::Build>,
+) -> anyhow::Result<rocket::Rocket<rocket::Build>> {
     let config = base.figment().extract::<Config>().context("reading config")?;
     let db = Arc::new(Db::connect(&config.database_url).await.unwrap());
 

@@ -7,8 +7,8 @@ use serde_json::Value;
 use sha2::Digest;
 use subtle::ConstantTimeEq;
 
-use crate::api::{EMPTY, Empty};
 use crate::api::auth::WithVerifiedFxaLogin;
+use crate::api::{Empty, EMPTY};
 use crate::db::DbConn;
 use crate::types::oauth::{Scope, ScopeSet};
 use crate::{

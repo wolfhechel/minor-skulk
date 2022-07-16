@@ -15,7 +15,7 @@ use Either::{Left, Right};
 
 use crate::{
     api::Empty,
-    auth::{Authenticated, WithBearer, AuthenticatedRequest},
+    auth::{Authenticated, AuthenticatedRequest, WithBearer},
     cache::Immutable,
     db::Db,
     types::{oauth::Scope, UserID},

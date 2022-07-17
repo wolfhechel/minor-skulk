@@ -62,7 +62,7 @@ impl Mailer {
             .from(self.from.clone())
             .to(to.parse()?)
             .subject("session verify code")
-            .body(format!("{code}"))?;
+            .body(code.to_string())?;
         lettre::AsyncTransport::send(&self.transport, email).await?;
         Ok(())
     }

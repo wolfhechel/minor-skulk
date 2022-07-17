@@ -256,6 +256,7 @@ pub(crate) struct AvatarUploadResp {
 }
 
 #[post("/avatar/upload", data = "<data>")]
+#[allow(clippy::too_many_arguments)]
 pub(crate) async fn avatar_upload(
     db: &DbConn,
     db_pool: &Db,

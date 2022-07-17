@@ -14,8 +14,8 @@ pub(crate) async fn generate_invite_link(
 ) -> anyhow::Result<Reference<'static>> {
     let code = base64::encode_config(&SecretBytes::<32>::generate().0, URL_SAFE_NO_PAD);
     db.add_invite_code(&code, Utc::now() + ttl).await?;
-    Ok(Reference::parse_owned(format!("{}/#/register/{}", cfg.location, code))
-        .map_err(|e| anyhow!("url building failed at {e}"))?)
+    Reference::parse_owned(format!("{}/#/register/{}", cfg.location, code))
+        .map_err(|e| anyhow!("url building failed at {e}"))
 }
 
 #[derive(Debug, Deserialize)]
@@ -42,6 +42,6 @@ pub(crate) async fn generate(
     if user.email != cfg.invite_admin_address {
         return Err(auth::Error::InvalidAuthToken);
     }
-    let url = generate_invite_link(&db, &cfg, Duration::hours(req.body.ttl_hours as i64)).await?;
+    let url = generate_invite_link(db, cfg, Duration::hours(req.body.ttl_hours as i64)).await?;
     Ok(Json(GenerateResp { url }))
 }

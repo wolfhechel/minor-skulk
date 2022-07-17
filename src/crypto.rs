@@ -3,6 +3,7 @@
 #![allow(clippy::blanket_clippy_restriction_lints)]
 #![allow(clippy::implicit_return)]
 #![allow(clippy::missing_docs_in_private_items)]
+#![allow(clippy::missing_inline_in_public_items)]
 #![allow(clippy::shadow_reuse)]
 
 use std::fmt::Debug;

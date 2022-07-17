@@ -394,8 +394,14 @@ async fn token_impl(
             let session_token = SecretBytes::generate();
             let session = SessionCredentials::derive(&session_token);
             let session_id = SessionID(session.token_id.0);
-            db.add_session(session_id.clone(), &user_id, HawkKey(session.req_hmac_key), true, None)
-                .await?;
+            db.add_session(
+                session_id.clone(),
+                &user_id,
+                HawkKey(session.req_hmac_key.0),
+                true,
+                None,
+            )
+            .await?;
             (Some(session_token.0), Some(SessionID(session.token_id.0)))
         } else {
             (None, None)

@@ -40,16 +40,7 @@ mod from_hkdf {
     use hkdf::Hkdf;
     use sha2::Sha256;
 
-    // sealing lets us guarantee that SIZE is always correct,
-    // which means that from_hkdf always receives correctly sized slices
-    // and copies never fail
-    mod private {
-        pub trait Seal {}
-        impl<const N: usize> Seal for [u8; N] {}
-        impl<L: Seal, R: Seal> Seal for (L, R) {}
-    }
-
-    pub trait FromHkdf: private::Seal {
+    pub trait FromHkdf {
         const SIZE: usize;
         fn from_hkdf(bytes: &[u8]) -> Self;
     }

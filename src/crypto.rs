@@ -17,15 +17,9 @@ use sha2::Sha256;
 
 const NAMESPACE: &[u8] = b"identity.mozilla.com/picl/v1/";
 
-#[derive(Clone, PartialEq, Eq, Zeroize, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
 pub struct SecretBytes<const N: usize>(pub [u8; N]);
-
-impl<const N: usize> Drop for SecretBytes<N> {
-    fn drop(&mut self) {
-        self.zeroize();
-    }
-}
 
 #[derive(Clone, PartialEq, Eq)]
 pub struct TokenID(pub [u8; 32]);
@@ -123,7 +117,6 @@ mod from_hkdf {
 }
 
 use from_hkdf::from_hkdf;
-use zeroize::Zeroize;
 
 impl<const N: usize> SecretBytes<N> {
     pub fn generate() -> Self {

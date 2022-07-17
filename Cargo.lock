@@ -1472,7 +1472,6 @@ dependencies = [
  "url",
  "validator",
  "web-push",
- "zeroize",
 ]
 
 [[package]]

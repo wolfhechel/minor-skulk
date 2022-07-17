@@ -44,6 +44,7 @@ pub mod db;
 mod js;
 mod mailer;
 mod push;
+pub(crate) mod serde;
 mod types;
 
 fn default_push_ttl() -> std::time::Duration {
@@ -54,7 +55,7 @@ fn default_task_interval() -> std::time::Duration {
     std::time::Duration::from_secs(5 * 60)
 }
 
-#[derive(Debug, serde::Deserialize)]
+#[derive(Debug, ::serde::Deserialize)]
 struct Config {
     database_url: String,
     location: Absolute<'static>,

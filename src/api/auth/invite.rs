@@ -3,7 +3,7 @@ use chrono::{Duration, Utc};
 use rocket::{http::uri::Reference, serde::json::Json, State};
 use serde::{Deserialize, Serialize};
 
-use crate::{api::auth, auth::Authenticated, crypto::SecretBytes, db::DbConn, Config};
+use crate::{api::auth, auth::Authenticated, crypto::random_bytes, db::DbConn, Config};
 
 use super::WithVerifiedFxaLogin;
 
@@ -12,7 +12,7 @@ pub(crate) async fn generate_invite_link(
     cfg: &Config,
     ttl: Duration,
 ) -> anyhow::Result<Reference<'static>> {
-    let code = base64::encode_config(&SecretBytes::<32>::generate().0, URL_SAFE_NO_PAD);
+    let code = base64::encode_config(&random_bytes::<32>(), URL_SAFE_NO_PAD);
     db.add_invite_code(&code, Utc::now() + ttl).await?;
     Reference::parse_owned(format!("{}/#/register/{}", cfg.location, code))
         .map_err(|e| anyhow!("url building failed at {e}"))

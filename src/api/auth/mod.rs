@@ -142,7 +142,7 @@ impl crate::auth::AuthSource for WithFxaLogin {
     async fn hawk(r: &Request<'_>, id: &SessionID) -> anyhow::Result<(HawkKey, Self::Context)> {
         let db = Authenticated::<(), Self>::get_conn(r).await?;
         let k = db.use_session(id).await?;
-        Ok((k.req_hmac_key.clone(), k))
+        Ok((k.req_hmac_key, k))
     }
     async fn bearer_token(
         _: &Request<'_>,

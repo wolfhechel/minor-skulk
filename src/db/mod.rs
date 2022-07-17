@@ -245,7 +245,7 @@ impl DbConn {
         )
         .map(|r| {
             (
-                r.session_id.clone(),
+                r.session_id,
                 UserSession {
                     uid: r.uid,
                     req_hmac_key: r.req_hmac_key,

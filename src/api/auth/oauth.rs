@@ -304,7 +304,7 @@ pub(crate) async fn token_authenticated(
         Some(req.context.created_at),
         req.body,
         None,
-        Some(req.session.clone()),
+        Some(req.session),
     )
     .await
 }
@@ -380,7 +380,7 @@ async fn token_impl(
     db.add_access_token(
         &access_token.hash(),
         OauthAccessToken {
-            user_id: user_id.clone(),
+            user_id,
             client_id: req.client_id.clone(),
             scope: scope.clone(),
             parent_refresh,
@@ -394,8 +394,7 @@ async fn token_impl(
         let (session_token, session_id) = if scope.implies(&SESSION_SCOPE) {
             let session_token = SessionToken::generate();
             let session = SessionCredentials::derive_from(&session_token);
-            db.add_session(session.token_id.clone(), &user_id, session.req_hmac_key, true, None)
-                .await?;
+            db.add_session(session.token_id, &user_id, session.req_hmac_key, true, None).await?;
             (Some(session_token), Some(session.token_id))
         } else {
             (None, None)

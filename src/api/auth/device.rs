@@ -130,9 +130,9 @@ pub(crate) async fn device(
     let (own_id, changed_id, notify) = match (dev.id, data.context.device_id) {
         (None, None) => {
             let new = DeviceID::random();
-            (Some(new.clone()), new, true)
+            (Some(new), new, true)
         },
-        (None, Some(own)) => (Some(own.clone()), own, false),
+        (None, Some(own)) => (Some(own), own, false),
         (Some(other), own) => (own, other, false),
     };
     let result = db

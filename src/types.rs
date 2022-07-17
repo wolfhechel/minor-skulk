@@ -63,7 +63,7 @@ macro_rules! bytea_types {
         $( $rest:tt )*
     ) => {
         bytea_types!{
-            #[derive(Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+            #[derive(Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
             #[serde(try_from = "String", into = "String")]
             struct $name($inner) as $sql_name {
                 fn decode(v) -> _ { &v.0[..] }

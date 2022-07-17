@@ -17,7 +17,7 @@ use crate::{
     auth::Authenticated,
     crypto::SessionCredentials,
     types::{
-        HawkKey, OauthAccessToken, OauthAccessType, OauthAuthorization, OauthAuthorizationID,
+        OauthAccessToken, OauthAccessType, OauthAuthorization, OauthAuthorizationID,
         OauthRefreshToken, OauthToken, OauthTokenID, SessionID, UserID,
     },
 };
@@ -394,14 +394,8 @@ async fn token_impl(
         let (session_token, session_id) = if scope.implies(&SESSION_SCOPE) {
             let session_token = SessionToken::generate();
             let session = SessionCredentials::derive_from(&session_token);
-            db.add_session(
-                session.token_id.clone(),
-                &user_id,
-                HawkKey(session.req_hmac_key.0),
-                true,
-                None,
-            )
-            .await?;
+            db.add_session(session.token_id.clone(), &user_id, session.req_hmac_key, true, None)
+                .await?;
             (Some(session_token), Some(session.token_id))
         } else {
             (None, None)

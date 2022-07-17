@@ -226,6 +226,14 @@ impl OauthAuthorizationID {
     }
 }
 
+impl SecretKey {
+    pub fn generate() -> Self {
+        let mut result = Self([0; 32]);
+        OsRng.fill_bytes(&mut result.0);
+        result
+    }
+}
+
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
 pub(crate) struct OauthToken([u8; 32]);

@@ -13,7 +13,9 @@
         in
           mapAttrs (k: _: mapAttrs (s: _: parts.${s}.${k} or {}) systems) keys;
     in
-      combine (pkgs: rec {
+      {
+        nixosModule = import ./module.nix self;
+      } // combine (pkgs: rec {
         packages = rec {
           minor-skulk = pkgs.callPackage ./default.nix {};
           default = minor-skulk;

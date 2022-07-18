@@ -12,7 +12,7 @@ def push_server():
     s.server.shutdown()
     s.server.server_close()
 
-@pytest.fixture
+@pytest.fixture(scope="class")
 def mail_server():
     s = MailServer()
     yield s
@@ -55,17 +55,18 @@ def _account(client, primary, email, mail_server):
 email1 = f"test.account-{os.urandom(8).hex()}@test-auth"
 email2 = f"test.account2-{os.urandom(8).hex()}@test-auth"
 
-@pytest.fixture(params=[True, False], ids=["primary", "secondary"])
-def account(client, request, mail_server):
-    for a in _account(client, request.param, email1, mail_server):
+@pytest.fixture(params=[True, False], ids=["primary", "secondary"], scope="class")
+def account(request, mail_server):
+    for a in _account(AuthClient(), request.param, email1, mail_server):
         yield a
-@pytest.fixture(params=[True, False], ids=["primary", "secondary"])
-def account2(client, request, mail_server):
-    for a in _account(client, request.param, email2, mail_server):
+@pytest.fixture(params=[True, False], ids=["primary", "secondary"], scope="class")
+def account2(request, mail_server):
+    for a in _account(AuthClient(), request.param, email2, mail_server):
         yield a
 
-@pytest.fixture
-def unverified_account(client, mail_server):
+@pytest.fixture(scope="class")
+def unverified_account(mail_server):
+    client = AuthClient()
     s = client.create_account(email1, "")
     yield s
     s.destroy_account(s.email, "")
@@ -109,10 +110,14 @@ def account_or_rt(account, request):
         yield r
 
 @pytest.fixture
-def forgot_token(account):
+def forgot_token(account, mail_server):
     resp = account.post_a("/password/forgot/send_code", { 'email': account.email })
     assert 'passwordForgotToken' in resp
     assert resp['ttl'] == 300
     assert resp['codeLength'] == 16
     assert resp['tries'] == 1
-    return PasswordChange(account.client, resp['passwordForgotToken'], 'passwordForgotToken')
+    (to, body) = mail_server.wait()
+    assert account.email in to
+    pc = PasswordChange(account.client, resp['passwordForgotToken'], 'passwordForgotToken')
+    pc.code = body.strip()
+    return pc

@@ -213,9 +213,9 @@ class PushServer:
         server = self.server = http.server.ThreadingHTTPServer(("localhost", PUSH_PORT), Handler)
         threading.Thread(target=server.serve_forever).start()
 
-    def wait(self, timeout=2):
+    def wait(self, timeout=0.5):
         return self.q.get(timeout=timeout)
-    def done(self, timeout=2):
+    def done(self, timeout=0.5):
         try:
             self.q.get(timeout=timeout)
             return False
@@ -249,5 +249,5 @@ class MailServer:
     def stop(self):
         self.controller.stop()
 
-    def wait(self, timeout=2):
+    def wait(self, timeout=0.5):
         return self.q.get(timeout=timeout)

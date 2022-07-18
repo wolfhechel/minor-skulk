@@ -21,6 +21,7 @@ impl Mailer {
         from: Mailbox,
         host: &str,
         port: u16,
+        starttls: bool,
         verify_base: Absolute<'static>,
     ) -> anyhow::Result<Self> {
         Ok(Mailer {
@@ -28,7 +29,11 @@ impl Mailer {
             verify_base,
             transport: AsyncSmtpTransport::<Tokio1Executor>::builder_dangerous(host)
                 .port(port)
-                .tls(Tls::Opportunistic(TlsParameters::new(host.to_string())?))
+                .tls(if starttls {
+                    Tls::Required(TlsParameters::new(host.to_string())?)
+                } else {
+                    Tls::None
+                })
                 .timeout(Some(Duration::from_secs(5)))
                 .build(),
         })

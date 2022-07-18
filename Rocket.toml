@@ -95,6 +95,12 @@ limits.bytes = "128 KiB"
 #
 #mail_port = 25
 
+# mail starttls support (optional)
+#
+# whether or not to use starttls for mail connections.
+#
+#mail_starttls = false
+
 # invite only mode (optional)
 #
 # if set this instance will run in invite-only mode, disabling public

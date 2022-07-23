@@ -252,6 +252,10 @@ class CredentialsForm extends HTMLElement {
 			}));
 		});
 	}
+
+	connectedCallback() {
+		this.querySelector("form")['email'].focus();
+	}
 };
 customElements.define('credentials-form', CredentialsForm);
 
@@ -331,6 +335,10 @@ class SigninConfirm extends HTMLElement {
 			}
 		});
 	}
+
+	connectedCallback() {
+		this.shadowRoot.querySelector("form")['code'].focus();
+	}
 };
 customElements.define('do-signin-confirm', SigninConfirm);
 
@@ -360,6 +368,10 @@ class ResetPassword extends HTMLElement {
 			switchTo(new ResetPasswordCreate(frm['email'].value, reset_token.accountResetToken));
 		});
 	}
+
+	connectedCallback() {
+		this.shadowRoot.querySelector("form")['email'].focus();
+	}
 };
 customElements.define('do-resetpw', ResetPassword);
 
@@ -378,8 +390,13 @@ class ResetPasswordCreate extends HTMLElement {
 			}
 			let c = new AuthClient(client_config.auth_server_base_url);
 			await c.accountReset(email, frm['new'].value, reset_token);
+			window.location.hash = "";
 			switchTo(new Signin());
 		};
+	}
+
+	connectedCallback() {
+		this.shadowRoot.querySelector("form")['new'].focus();
 	}
 };
 customElements.define('do-resetpw-create', ResetPasswordCreate);
@@ -621,6 +638,10 @@ class SettingsChangePassword extends HTMLElement {
 			channel.passwordChanged(session.signedInUser.email, session.signedInUser.uid);
 			alert("password changed");
 		});
+	}
+
+	connectedCallback() {
+		this.querySelector("form")['old'].focus();
 	}
 };
 customElements.define('do-settings-chpw', SettingsChangePassword);

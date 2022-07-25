@@ -95,6 +95,20 @@ limits.bytes = "128 KiB"
 #
 #mail_port = 25
 
+# mail user (optional)
+#
+# user name to use in smtp auth with `mail_host`. no authentication
+# will be attempted if unset.
+#
+#mail_user = user
+
+# mail password (optional)
+#
+# password to use in smtp auth with `mail_host`. no authentication
+# will be attempted if unset.
+#
+#mail_password = verysecretpassword
+
 # mail starttls support (optional)
 #
 # whether or not to use starttls for mail connections.

@@ -24,6 +24,7 @@
         devShells.default = pkgs.mkShell {
           inputsFrom = [ packages.default ];
           packages = with pkgs; [
+            cargo-audit
             rustfmt
             rust-analyzer
             clippy

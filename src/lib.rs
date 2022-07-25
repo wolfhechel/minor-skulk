@@ -5,7 +5,6 @@ use std::{
 };
 
 use anyhow::Context;
-use chrono::Duration;
 use db::Db;
 use futures::Future;
 use lettre::message::Mailbox;
@@ -24,6 +23,7 @@ use rocket::{
     Request, State,
 };
 use serde_json::{json, Value};
+use time::Duration;
 use utils::DeferredActions;
 
 use crate::api::auth::invite::generate_invite_link;

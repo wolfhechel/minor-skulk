@@ -58,9 +58,14 @@ changes to take effect, then create an account or log in as usual.
 
 # configuring firefox android
 
-this is a sufficiently involved process that the web interface has a 
-dedicated guide. just open the url of your server in firefox on android
-and follow the guide. ("just". we're so sorry.)
+go to the settings menu, from there to the About page, tap the logo a lot until
+the debug menu is enabled. go back to the settings menu, scroll all the way to
+the top, enter your minor-skulk url as the custom account server. once
+configured thusly firefox will exit. restart it, select "sign in to sync", and
+use the email option. (QR code pairing is not yet implemented)
+
+**NOTE**: the account server *must* run over https and with a certificate
+firefox trusts, or logins will not function.
 
 # license
 

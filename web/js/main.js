@@ -13,7 +13,13 @@ class Channel {
 		window.addEventListener(
 			'WebChannelMessageToContent',
 			ev => {
-				if (ev.detail && ev.detail.message.error) {
+				// fenix (at least up to 103) always sends a webchannel error. this
+				// we'll ignore this error entirely; if we get a legitimate No Such
+				// Channel we're not set as an account server and could not do much
+				// useful work anyway.
+				if (!ev?.detail?.message)
+					return;
+				if (ev.detail.message.error) {
 					for (const wait in this.waiting) {
 						this.waiting[wait].reject(new Error(ev.detail.message.error));
 					}

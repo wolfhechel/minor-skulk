@@ -208,7 +208,9 @@ class PushServer:
                     self.send_response(200)
                     self.end_headers()
 
-                q.put((self.path, self.headers, self.rfile.read(int(self.headers['content-length']))))
+                q.put((self.path,
+                       self.headers,
+                       self.rfile.read(int(self.headers.get('content-length', 0)))))
 
         server = self.server = http.server.ThreadingHTTPServer(("localhost", PUSH_PORT), Handler)
         threading.Thread(target=server.serve_forever).start()

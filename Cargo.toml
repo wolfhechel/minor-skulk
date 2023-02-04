@@ -28,12 +28,17 @@ subtle = "2.4.1"
 time = { version = "0.3.11", features = [ "serde" ] }
 url = "2.2.2"
 validator = { version = "0.15", features = [ "derive" ] }
-web-push = "0.9.2"
 
 [dependencies.lettre]
 version = "0.10"
 default-features = false
 features = [ "smtp-transport", "hostname", "builder", "tokio1-native-tls", "serde" ]
+
+# default client (isahc) uses libnghttp2-sys which stopped building in nix
+[dependencies.web-push]
+version = "0.9.2"
+default-features = false
+features = ["hyper-client"]
 
 [dev-dependencies]
 hex-literal = "0.3.4"

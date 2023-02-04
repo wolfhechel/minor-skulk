@@ -42,6 +42,7 @@ features = ["hyper-client"]
 
 [dev-dependencies]
 hex-literal = "0.3.4"
+tokio = { version = "1", features = [ "process" ] }
 
 [profile.dev.package.scrypt]
 # avoid tests taking a huge amount of time due to unoptimized scrypt

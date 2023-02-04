@@ -7,6 +7,7 @@
 , postgresql
 , postgresqlTestHook
 , python3
+, zlib
 }:
 
 rustPlatform.buildRustPackage rec {
@@ -21,6 +22,7 @@ rustPlatform.buildRustPackage rec {
   ];
   buildInputs = [
     openssl
+    zlib
   ];
 
   postPatch = ''
@@ -47,4 +49,5 @@ rustPlatform.buildRustPackage rec {
   ROCKET_VAPID_KEY = "private_key.pem";
   ROCKET_VAPID_SUBJECT = "undefined"; # not needed for tests
   ROCKET_MAIL_FROM = "minor skulk <noreply@localhost>";
+  ROCKET_LOG_LEVEL = "debug";
 }

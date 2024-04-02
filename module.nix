@@ -90,9 +90,7 @@ in
       ensureDatabases = [ "minorskulk" ];
       ensureUsers = [ {
         name = "minorskulk";
-        ensurePermissions = {
-          "DATABASE minorskulk" = "ALL PRIVILEGES";
-        };
+        ensureDBOwnership = true;
       } ];
     };
 

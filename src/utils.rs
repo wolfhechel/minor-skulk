@@ -19,11 +19,11 @@ macro_rules! try_outcome_data {
     ($data:expr, $e:expr) => {
         match $e {
             ::rocket::outcome::Outcome::Success(val) => val,
-            ::rocket::outcome::Outcome::Failure(e) => {
-                return ::rocket::outcome::Outcome::Failure(::std::convert::From::from(e))
+            ::rocket::outcome::Outcome::Error(e) => {
+                return ::rocket::outcome::Outcome::Error(::std::convert::From::from(e))
             },
-            ::rocket::outcome::Outcome::Forward(()) => {
-                return ::rocket::outcome::Outcome::Forward($data)
+            ::rocket::outcome::Outcome::Forward(e) => {
+                return ::rocket::outcome::Outcome::Forward(($data, e))
             },
         }
     };

@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
 use rocket::{
-    http::Header,
+    http::{Header, Status},
     request::{self, FromRequest},
     response::{self, Responder},
     Request,
@@ -36,7 +36,7 @@ impl<'r> FromRequest<'r> for IfNoneMatch<'r> {
     async fn from_request(req: &'r Request<'_>) -> request::Outcome<Self, Self::Error> {
         match req.headers().get_one("if-none-match") {
             Some(h) => request::Outcome::Success(Self(h)),
-            None => request::Outcome::Forward(()),
+            None => request::Outcome::Forward(Status::Ok),
         }
     }
 }
